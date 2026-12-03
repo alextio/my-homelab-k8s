@@ -33,3 +33,8 @@ repos:
         entry: ci/check-commit-msg.sh
         language: script
         stages: [commit-msg]
+      - id: no-ai-attribution
+        name: no Co-Authored-By or AI attribution in commit messages
+        entry: '(?i)^co-authored-by:|generated with \[?claude'
+        language: pygrep
+        stages: [commit-msg]
