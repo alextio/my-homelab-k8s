@@ -146,3 +146,7 @@ To add service `<svc>` (`apps/postgres/coder.yaml` is the worked example):
 4. In `apps/<svc>/`, add an `ExternalSecret` that reads the same Bitwarden entry and renders whatever the service needs (a URL, or host/user/password keys). Secrets can't be referenced across namespaces, so this second copy is required.
 
 Exception: Immich needs the VectorChord extension, which the standard CNPG image doesn't include, so it keeps its bundled database.
+
+## Naming: agentgateway vs gateway-api
+
+agentgateway and gateway-api are different projects, with separate CRDs and Argo CD Applications (`agentgateway-crds`, `gateway-api-crds`). Never write a bare "Gateway" or "the Gateway CR". Name the project: "gateway-api `Gateway`", "agentgateway backend", "agentgateway controller". When it matters, name the Application or CRD source that owns it too.

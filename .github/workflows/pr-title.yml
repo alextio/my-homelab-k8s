@@ -1,0 +1,26 @@
+name: pr-title
+
+# Squash merges use the PR title as the commit summary on main, so it has
+# to pass the same check as the commit-msg hook. Runs on every PR (no path
+# filter), so it can be a required check without leaving PRs waiting.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ci
+      # The title goes through env, not ${{ }} in the script, so a title
+      # can't inject shell.
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/title"
+          ci/check-commit-msg.sh "$RUNNER_TEMP/title"
