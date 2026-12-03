@@ -2,6 +2,10 @@
 #   uv tool install pre-commit && pre-commit install
 # The render hook needs helm, kubectl and python3 with pyyaml, and network
 # access to pull charts; it takes about a minute.
+# Installs the commit-msg hook too, so `pre-commit install` is enough.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks without `stages` run only on commit, not on the commit message.
+default_stages: [pre-commit]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
@@ -24,3 +28,8 @@ repos:
         language: system
         files: ^(manifests/|apps/|AGENTS\.md$|ci/)
         pass_filenames: false
+      - id: commit-msg-format
+        name: commit message format
+        entry: ci/check-commit-msg.sh
+        language: script
+        stages: [commit-msg]
